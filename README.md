@@ -7,7 +7,7 @@ The shared look of the [olympus-cluster](https://github.com/olympus-cluster) web
 ## Use it in an Angular app
 
 ```sh
-npm install https://github.com/olympus-cluster/olympus-theme/releases/download/v1.0.0/olympus-theme-1.0.0.tgz
+npm install https://github.com/olympus-cluster/olympus-theme/releases/download/v1.1.0/olympus-theme-1.1.0.tgz
 ```
 
 `src/styles.less`:

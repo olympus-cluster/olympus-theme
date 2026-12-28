@@ -1,6 +1,6 @@
 {
   "name": "olympus-theme",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Olympus: the shared UIkit 3 theme for olympus-cluster web apps",
   "license": "MIT",
   "type": "module",
