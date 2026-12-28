@@ -59,7 +59,11 @@
 @text-lead-line-height: 1.4;
 @text-primary-color: @ol-link;
 @text-secondary-color: @ol-ink;
-.hook-text-misc() { .uk-text-lead, .uk-text-large { .ol-amount(); } }
+.hook-text-misc() {
+  .uk-text-lead, .uk-text-large { .ol-amount(); }
+  // A word that needs attention, such as "Overdue".
+  .ol-attention { color: var(--ol-accent-text); font-weight: 600; }
+}
 
 @article-title-font-size: 34px;
 @article-title-font-size-m: 40px;

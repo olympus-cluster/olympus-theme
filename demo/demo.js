@@ -35,6 +35,5 @@ addEventListener('DOMContentLoaded', () => {
 const style = document.createElement('style');
 style.textContent = `
   .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .ol-attention { color: var(--ol-accent-text); font-weight: 600; }
   @media (max-width: 959px) { body { padding-bottom: 72px; } }`;
 document.head.append(style);

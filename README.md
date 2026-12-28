@@ -23,7 +23,8 @@ An app that already has a palette here can import that instead: `@import "olympu
 - Both colours must be plain colours such as `#0b5f66`, not CSS variables.
 - **Primary** is where you are and what you can do. **Accent** is what needs attention, such as a count or "Overdue". Avoid pure red, green and amber: they belong to danger, success and warning, which are the same in every app.
 - Dark mode follows the device. `<html data-theme="light">` or `"dark"` forces one.
-- Needs LESS 4 (what Angular installs). It uses a LESS plugin, which LESS 5 no longer supports.
+- Needs LESS 4. `ng new --style=less` installs it; an app that used SCSS or CSS needs `npm install -D less@^4.2.0`. The theme uses a LESS plugin, which LESS 5 no longer supports.
+- For a word that needs attention, such as "Overdue", use `<span class="ol-attention">`.
 
 Create the app with `ng new <name> --ssr --style=less`. The theme adds about 170 kB of styles (19 kB compressed), so a growing app may pass Angular's 500 kB warning; raise the `initial` budget in `angular.json` when it does.
 

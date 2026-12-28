@@ -102,7 +102,7 @@ Tint tokens are `success-tint`, `warning-tint`, `danger-tint`. Each colour reach
 **Danger against a red accent.** Hera's pomegranate (hue 348) and danger (hue 10) are both reds and will not be told apart by hue alone. The difference is form:
 
 - **Danger is the only thing in Olympus with a 2px outline**: button, invalid field, alert, notification, label. Everything else has 1px or none.
-- **Accent is never an outline.** It is a solid fill (badge, marker) or coloured text at weight 600 ("Overdue").
+- **Accent is never an outline.** It is a solid fill (badge, marker) or coloured text at weight 600 ("Overdue"), class `ol-attention`.
 - Danger always comes with words that say what is wrong or what will be lost ("Delete guest", "Enter an amount in euros, such as 12,50"). Never a red box or icon alone.
 - Accent never appears on a button. Success and warning likewise always carry a word, which also separates success from a green primary.
 
@@ -331,16 +331,16 @@ Body padding 20, from 1200px 24; small 16; large 32. Title 21/28 GFS Didot, 8px 
 | Selected (`uk-active`) | `primary-tint` on the row, cut-left on its **first cell** (shadows on `tr` are unreliable) |
 | Footer, total | 600, 16px, `ink`, with a rule above (`inset 0 1px 0 cut-shade, inset 0 2px 0 cut-light` on the cells). This is the only cut inside a table |
 | Amounts | `uk-text-right` on both `th` and `td`, tabular figures, no wrap, currency after the number: 1.250,00 €. Negative uses − (U+2212) |
-| Overdue | the word in `accent-text`, 600, before the date. The amount stays `ink` |
+| Overdue | the word in `ol-attention` (`accent-text`, 600), before the date. The amount stays `ink` |
 | Caption | 14px, `quiet`, left |
 | Phone | `uk-table-responsive` stacks cells; amounts go left aligned at 600. For two-column lists prefer `uk-list-divider` with a flex row |
 
-**Modal.** `sheet`, 1px `control-line`, radius 10, `float`, over the `overlay`. Width 560, side margin 12px on phones; `max-height: calc(100dvh - 24px)`, body scrolls.
+**Modal.** `sheet`, 1px `control-line`, radius 10, `float`, over the `overlay`. Width 560, side margin 12px on phones. A dialog taller than the screen scrolls as a whole. Don't make only its body scroll: in a browser `<dialog>`, Chrome then focuses that box instead of the first field.
 
 | Part | Rule |
 |---|---|
 | Title | GFS Didot, 24/30, left, says the action ("Edit expense") |
-| Header | `sheet` fill, 16px 20px, flat `line` below only when the body scrolls |
+| Header | `sheet` fill, 16px 20px, no line below |
 | Body | 20px, from 640px 24px |
 | Footer | `sheet` fill, 12px 20px, flat `line` above. Buttons right: Cancel, then primary. Danger far left. On phones the buttons stack full width, primary first |
 | Close | 44px target, `quiet`; hover `ink` on `sunken` |
