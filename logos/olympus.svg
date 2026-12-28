@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Mount Olympus as the pediment of a temple -->
+  <g id="logo" fill="currentColor">
+    <path d="M32 4 43.4 14.5 38.5 19.5 34.3 15.5 30 20.5 25.5 16.5 20.6 14.5z"/>
+    <path d="M17.6 17.3 24.6 20 30.2 25 34.6 20 38.6 23.8 46.4 17.3 60 30H4z"/>
+    <path d="M8 33h48v4H8zM11 40h6v13h-6zM23 40h6v13h-6zM35 40h6v13h-6zM47 40h6v13h-6zM4 56h56v5H4z"/>
+  </g>
+</svg>

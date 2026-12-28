@@ -1,0 +1,44 @@
+@card-body-padding-horizontal: 20px;
+@card-body-padding-vertical: 20px;
+@card-body-padding-horizontal-l: 24px;
+@card-body-padding-vertical-l: 24px;
+@card-header-padding-vertical: 12px;
+@card-header-padding-horizontal-l: 24px;
+@card-header-padding-vertical-l: 12px;
+@card-footer-padding-vertical: 12px;
+@card-footer-padding-horizontal-l: 24px;
+@card-footer-padding-vertical-l: 12px;
+@card-large-body-padding-horizontal-l: 32px;
+@card-large-body-padding-vertical-l: 32px;
+@card-title-line-height: (28 / 21);
+@card-default-title-color: @ol-ink;
+@card-default-background: @ol-sheet;
+@card-default-hover-background: @ol-sheet;
+@card-hover-background: @ol-sheet;
+@card-primary-color: @ol-ink;
+@card-primary-background: var(--ol-page); // the painted scope's page is the outer primary
+@card-primary-hover-background: var(--ol-sunken);
+@card-secondary-background: @ol-sheet;    // the slab scope's sheet
+@card-secondary-color: @ol-ink;
+@card-secondary-hover-background: @ol-sheet;
+@card-badge-right: @card-body-padding-horizontal;
+@card-badge-background: var(--ol-accent);
+@card-badge-color: var(--ol-on-accent);
+@card-badge-padding-horizontal: 7px;
+@card-badge-font-size: 13px;
+
+.hook-card() { border-radius: @ol-radius; box-shadow: var(--ol-lift); border: 1px solid transparent; transition: border-color .12s ease-out, background-color .12s ease-out; }
+.hook-card-title() { font-family: @ol-heading-font; font-weight: @ol-heading-weight; }
+.hook-card-default() { border-color: var(--ol-line); }
+.hook-card-header() { border-bottom: 1px solid var(--ol-line); }
+.hook-card-footer() { border-top: 1px solid var(--ol-line); }
+.hook-card-badge() { border-radius: 11px; font-weight: 600; .ol-amount(); }
+.hook-card-hover() { border-color: var(--ol-control-line); }
+.hook-card-default-hover() { border-color: var(--ol-control-line); }
+.hook-card-media-top() { img { border-radius: @ol-radius @ol-radius 0 0; } }
+.hook-card-media-bottom() { img { border-radius: 0 0 @ol-radius @ol-radius; } }
+.hook-card-misc() {
+  @media (min-width: @breakpoint-large) { .uk-card-badge { right: @card-body-padding-horizontal-l; } }
+  .uk-card-body > .uk-card-title:not(:last-child) { margin-bottom: 8px; }
+  .uk-card[aria-current]:not([aria-current='false']), .uk-card[aria-selected='true'] { background-color: var(--ol-primary-tint); .ol-cut-left(); }
+}

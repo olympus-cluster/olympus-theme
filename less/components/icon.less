@@ -1,0 +1,40 @@
+// Icons and the small controls built on them.
+@icon-link-active-color: @ol-ink;
+@icon-button-size: 40px;
+@icon-button-border-radius: @ol-radius-control;
+@icon-button-background: @ol-sheet;
+@icon-button-color: @ol-ink;
+@icon-button-hover-background: var(--ol-sunken);
+@icon-button-active-background: var(--ol-sunken);
+.hook-icon-button() { border: 1px solid var(--ol-control-line); box-sizing: border-box; transition: background-color .12s ease-out, border-color .12s ease-out; }
+.hook-icon-button-hover() { border-color: @ol-ink; }
+
+.hook-close() { transition: color .12s ease-out; }
+@media @ol-touch {
+  .uk-icon-link { display: inline-flex; align-items: center; justify-content: center; min-width: @ol-touch-size; min-height: @ol-touch-size; }
+  .uk-icon-button { width: @ol-touch-size; height: @ol-touch-size; }
+  .uk-close:not([class*='uk-modal-close']) { min-width: @ol-touch-size; min-height: @ol-touch-size; display: inline-flex; align-items: center; justify-content: center; }
+  .uk-alert-close, .uk-notification-close { top: 4px; right: 0; }
+}
+
+@spinner-stroke-width: 1.5;
+.hook-spinner() { color: var(--ol-paint); }
+
+@totop-padding: 12px;
+@totop-color: @ol-ink;
+.hook-totop() { background: @ol-sheet; border: 1px solid var(--ol-control-line); border-radius: @ol-radius-control; box-shadow: var(--ol-lift); }
+.hook-totop-hover() { background: var(--ol-sunken); }
+
+@marker-padding: 4px;
+@marker-background: var(--ol-accent);
+@marker-color: var(--ol-on-accent);
+@marker-hover-color: @ol-sheet;
+.hook-marker-hover() { background: @ol-ink; }
+
+@slidenav-color: @ol-ink;
+@slidenav-hover-color: @ol-ink;
+@slidenav-active-color: @ol-ink;
+@slidenav-padding-vertical: 12px;
+@slidenav-padding-horizontal: 15px;
+.hook-slidenav() { border-radius: @ol-radius-control; background: color-mix(in srgb, var(--ol-sheet) 92%, transparent); }
+.hook-slidenav-hover() { background: @ol-sheet; }

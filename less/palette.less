@@ -1,0 +1,61 @@
+// The two colours an app chooses. Everything else is worked out from them in olympus-plugin.js.
+@olympus-primary: #5f2f4b; // porphyry
+@olympus-accent:  #1f5fa8; // Egyptian blue
+
+@ol-names-surface: page, sheet, field, sunken, primary-tint, success-tint, warning-tint, danger-tint;
+@ol-names-text:    ink, quiet, primary-text, accent-text, success, warning, danger, on-primary, on-primary-hover, on-accent, on-status;
+@ol-names-shape:   line, control-line, cut-shade, cut-light, recess, primary, primary-hover, primary-active, paint, paint-deep, accent, focus, scheme;
+@ol-names-image:   img-key, img-check, img-indeterminate, img-radio, img-select, img-check-off, img-indeterminate-off, img-radio-off, img-select-off;
+@ol-names-layer:   slab, overlay, float, lift;
+
+.ol-emit(@names, @scope) {
+  each(@names, {
+    --ol-@{value}: olympus(@value, @scope, @olympus-primary, @olympus-accent);
+  });
+}
+.ol-scope(@scope) {
+  .ol-emit(@ol-names-surface, @scope);
+  .ol-emit(@ol-names-text, @scope);
+  .ol-emit(@ol-names-shape, @scope);
+  .ol-emit(@ol-names-image, @scope);
+  color-scheme: var(--ol-scheme); // the browser's own parts: date pickers, scrollbars
+}
+.ol-mode(@scope) {
+  .ol-scope(@scope);
+  .ol-emit(@ol-names-layer, @scope);
+}
+
+:root { .ol-mode(light); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { .ol-mode(dark); }
+}
+:root[data-theme='dark'] { .ol-mode(dark); }
+
+// Coloured surfaces redefine the tokens, so every component inside them simply works.
+.uk-light, .uk-card-secondary, .uk-tile-secondary, .uk-section-secondary, .uk-overlay-primary, .uk-tooltip, .uk-lightbox {
+  .ol-scope(slab);
+  color: var(--ol-ink);
+}
+.uk-dark { .ol-scope(light); color: var(--ol-ink); }
+
+// Filled with the app's primary.
+.ol-painted(@scope) {
+  .uk-card-primary, .uk-tile-primary, .uk-section-primary, .uk-navbar-container:not(.uk-navbar-transparent) {
+    .ol-scope(@scope);
+    color: var(--ol-ink);
+  }
+}
+// Menus that open from the painted navbar go back to the page's own colours.
+.ol-navbar-menu(@scope) {
+  .uk-navbar-container .uk-navbar-dropdown, .uk-navbar-container .uk-dropdown, .uk-navbar-container .uk-dropbar {
+    .ol-scope(@scope);
+    color: var(--ol-ink);
+  }
+}
+
+.ol-painted(painted-light);
+.ol-navbar-menu(light);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { .ol-painted(painted-dark); .ol-navbar-menu(dark); }
+}
+:root[data-theme='dark'] { .ol-painted(painted-dark); .ol-navbar-menu(dark); }

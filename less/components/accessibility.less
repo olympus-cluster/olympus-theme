@@ -1,0 +1,11 @@
+// Rules that cut across components: reduced motion and Windows high contrast.
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .uk-spinner > *, .uk-spinner > * > * { animation-duration: 3s !important; }
+}
+@media (forced-colors: active) {
+  .uk-active > a, [aria-current]:not([aria-current='false']) { text-decoration: underline; text-decoration-thickness: 4px; }
+  .uk-checkbox, .uk-radio, .uk-range, .uk-select { appearance: auto; background-image: none !important; }
+  .uk-table tr.uk-active { outline: 2px solid Highlight; outline-offset: -2px; }
+  :focus-visible { outline-color: Highlight; }
+}

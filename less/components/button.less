@@ -1,0 +1,76 @@
+@button-line-height: (@global-control-height - 2);
+@button-small-line-height: (@global-control-small-height - 2);
+@button-large-line-height: (@global-control-large-height - 2);
+@button-padding-horizontal: 18px;
+@button-small-padding-horizontal: 12px;
+@button-large-padding-horizontal: 28px;
+
+@button-default-background: @ol-sheet;
+@button-default-hover-background: var(--ol-sunken);
+@button-default-active-background: var(--ol-sunken);
+@button-primary-hover-background: var(--ol-primary-hover);
+@button-primary-active-background: var(--ol-primary-active);
+@button-primary-hover-color: var(--ol-on-primary-hover);
+@button-primary-active-color: var(--ol-on-primary-hover);
+@button-secondary-background: @ol-ink;
+@button-secondary-color: @ol-sheet;
+@button-secondary-hover-background: var(--ol-primary-hover);
+@button-secondary-hover-color: var(--ol-on-primary-hover);
+@button-secondary-active-background: @ol-ink;
+@button-secondary-active-color: @ol-sheet;
+@button-danger-background: @ol-sheet;
+@button-danger-color: var(--ol-danger);
+@button-danger-hover-background: var(--ol-danger);
+@button-danger-hover-color: var(--ol-on-status);
+@button-danger-active-background: var(--ol-danger);
+@button-danger-active-color: var(--ol-on-status);
+@button-disabled-background: transparent;
+@button-text-hover-color: @ol-link;
+@button-link-color: @ol-link;
+@button-link-hover-color: @ol-link;
+@button-link-hover-text-decoration: underline;
+
+.hook-button() {
+  border: 1px solid transparent;
+  border-radius: @ol-radius-control;
+  font-weight: 500;
+  transition: color .12s ease-out, background-color .12s ease-out, border-color .12s ease-out;
+}
+.hook-button-default() { border-color: var(--ol-control-line); }
+.hook-button-default-hover() { border-color: @ol-ink; }
+.hook-button-default-active() { box-shadow: inset 0 2px 0 var(--ol-cut-shade); }
+.hook-button-primary() { border-color: var(--ol-paint); font-weight: 600; }
+.hook-button-primary-active() { box-shadow: inset 0 2px 0 var(--ol-paint-deep); }
+.hook-button-secondary() { border-color: @ol-ink; }
+.hook-button-secondary-hover() { border-color: var(--ol-paint); }
+.hook-button-secondary-active() { border-color: @ol-ink; box-shadow: inset 0 2px 0 var(--ol-cut-shade); }
+// Danger is the only thing in Olympus with a 2px outline, so it stays clear of a red accent.
+.hook-button-danger() { border: 2px solid var(--ol-danger); font-weight: 600; }
+.hook-button-danger-active() { box-shadow: inset 0 2px 0 rgba(0, 0, 0, .35); }
+.hook-button-disabled() { border: 1px solid var(--ol-line); box-shadow: none; cursor: not-allowed; }
+.hook-button-text() { border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.hook-button-text-hover() { text-decoration-thickness: 2px; }
+.hook-button-text-disabled() { border: 0; text-decoration: none; }
+.hook-button-link() {
+  border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+  &:hover { text-decoration-thickness: 2px; }
+  &:active { color: @ol-ink; }
+}
+.hook-button-misc() {
+  .uk-button-danger:not(:disabled) { line-height: (@button-line-height - 2); }
+  .uk-button-danger.uk-button-small:not(:disabled) { line-height: (@button-small-line-height - 2); }
+  .uk-button-danger.uk-button-large:not(:disabled) { line-height: (@button-large-line-height - 2); }
+  .uk-button-default[aria-pressed='true'] { background-color: @ol-ink; border-color: @ol-ink; color: @ol-sheet; }
+  .uk-button-group > .uk-button:nth-child(n + 2),
+  .uk-button-group > div:nth-child(n + 2) .uk-button { margin-left: -1px; }
+  .uk-button-group > .uk-button:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  .uk-button-group > .uk-button:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+  .uk-button-group > .uk-button:hover,
+  .uk-button-group > .uk-button:focus-visible,
+  .uk-button-group > .uk-button[aria-pressed='true'] { position: relative; z-index: 1; }
+  @media @ol-touch {
+    .uk-button:not(.uk-button-large):not(.uk-button-text):not(.uk-button-link) { line-height: (@ol-touch-size - 2); }
+    .uk-button-danger:not(.uk-button-large):not(:disabled) { line-height: (@ol-touch-size - 4); }
+    .uk-button-text, .uk-button-link { min-height: @ol-touch-size; }
+  }
+}

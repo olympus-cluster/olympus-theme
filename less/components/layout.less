@@ -1,0 +1,31 @@
+// Sections, tiles, containers and overlays. Coloured ones use the tokens of their own surface (palette.less).
+@section-padding-vertical: 32px;
+@section-padding-vertical-m: 48px;
+@section-primary-background: var(--ol-page);
+@section-secondary-background: @ol-sheet;
+
+@tile-padding-horizontal: 20px;
+@tile-padding-horizontal-m: 32px;
+@tile-padding-vertical: 20px;
+@tile-padding-vertical-m: 32px;
+@tile-primary-background: var(--ol-page);
+@tile-secondary-background: @ol-sheet;
+.hook-tile() { border-radius: @ol-radius; }
+
+@container-max-width: 1200px;
+@container-small-max-width: 720px;
+@container-large-max-width: 1400px;
+@container-xlarge-max-width: 1600px;
+@container-padding-horizontal: 16px;
+@container-padding-horizontal-s: 24px;
+
+@overlay-default-background: color-mix(in srgb, var(--ol-sheet) 92%, transparent);
+@overlay-primary-background: color-mix(in srgb, var(--ol-sheet) 90%, transparent);
+@overlay-padding-horizontal: 16px;
+@overlay-padding-vertical: 16px;
+
+.hook-lightbox-caption() { color: var(--ol-ink); }
+@lightbox-background: #000;
+@lightbox-caption-background: rgba(0, 0, 0, .75);
+@lightbox-caption-color: #fff;
+@slider-container-margin-left: 0;

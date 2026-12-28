@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The eye of a peacock's tail feather -->
+  <g id="logo" fill="currentColor">
+    <path fill-rule="evenodd" d="M32 1C43 8 48 16 48 25a16 16 0 0 1-32 0C16 16 21 8 32 1zM32 13.5a11.5 11.5 0 1 0 0 23 11.5 11.5 0 0 0 0-23z"/>
+    <path d="M32 21.5C35.5 16.5 40.5 20 39.8 25.5 39 30 35.5 33 32 33s-7-3-7.8-7.5C23.5 20 28.5 16.5 32 21.5z"/>
+    <path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M32 41v21M32 51C19 50 10.5 41 10 27M32 51C45 50 53.5 41 54 27M32 58.5C19 58.5 8 52 4 40M32 58.5C45 58.5 56 52 60 40"/>
+  </g>
+</svg>

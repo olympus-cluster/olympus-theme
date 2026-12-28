@@ -1,0 +1,67 @@
+// Alerts, notifications, labels, badges, tooltips, placeholders.
+// Danger alone gets a 2px outline, so it never blends into a red accent.
+@alert-padding: 14px;
+@alert-padding-right: 44px;
+@alert-background: @ol-sheet;
+@alert-primary-background: var(--ol-primary-tint);
+@alert-primary-color: @ol-ink;
+@alert-success-background: var(--ol-success-tint);
+@alert-success-color: @ol-ink;
+@alert-warning-background: var(--ol-warning-tint);
+@alert-warning-color: @ol-ink;
+@alert-danger-background: var(--ol-danger-tint);
+@alert-danger-color: @ol-ink;
+.hook-alert() { border: 1px solid var(--ol-control-line); border-radius: @ol-radius-control; }
+.hook-alert-primary() { border-color: var(--ol-paint); }
+.hook-alert-success() { border-color: var(--ol-success); }
+.hook-alert-warning() { border-color: var(--ol-warning); }
+.hook-alert-danger() { border: 2px solid var(--ol-danger); }
+
+@notification-width: 360px;
+@notification-message-padding: 14px;
+@notification-message-background: @ol-sheet;
+@notification-message-font-size: 16px;
+@notification-message-line-height: 1.5;
+@notification-message-primary-color: @ol-ink;
+@notification-message-success-color: @ol-ink;
+@notification-message-warning-color: @ol-ink;
+@notification-message-danger-color: @ol-ink;
+.hook-notification-message() { padding-right: 44px; border: 1px solid var(--ol-control-line); border-radius: @ol-radius-control; box-shadow: var(--ol-float); }
+.hook-notification-message-primary() { border-color: var(--ol-paint); }
+.hook-notification-message-success() { border-color: var(--ol-success); }
+.hook-notification-message-warning() { border-color: var(--ol-warning); }
+.hook-notification-message-danger() { border: 2px solid var(--ol-danger); }
+.hook-notification-misc() { .uk-notification-message .uk-notification-close, .uk-notification-message:hover .uk-notification-close { display: flex; } }
+
+@label-padding-vertical: 2px;
+@label-padding-horizontal: 8px;
+@label-line-height: 20px;
+@label-background: var(--ol-sunken);
+@label-color: @ol-ink;
+@label-success-background: var(--ol-success-tint);
+@label-success-color: var(--ol-success);
+@label-warning-background: var(--ol-warning-tint);
+@label-warning-color: var(--ol-warning);
+@label-danger-background: var(--ol-danger-tint);
+@label-danger-color: var(--ol-danger);
+.hook-label() { border-radius: @ol-radius-small; font-weight: 500; }
+.hook-label-danger() { padding: 0 6px; border: 2px solid var(--ol-danger); }
+
+@badge-size: 22px;
+@badge-padding-horizontal: 7px;
+@badge-background: var(--ol-accent);
+@badge-color: var(--ol-on-accent);
+@badge-font-size: 13px;
+.hook-badge() { font-weight: 600; text-decoration: none; .ol-amount(); }
+
+@tooltip-max-width: 260px;
+@tooltip-padding-vertical: 6px;
+@tooltip-padding-horizontal: 10px;
+@tooltip-background: @ol-sheet;
+@tooltip-border-radius: @ol-radius-small;
+@tooltip-color: @ol-ink;
+@tooltip-font-size: 14px;
+
+@placeholder-padding-vertical: 32px;
+.hook-placeholder() { border: 1px dashed var(--ol-control-line); border-radius: @ol-radius; }
+.hook-placeholder-misc() { .uk-placeholder.uk-dragover { border: 1px solid var(--ol-paint); background: var(--ol-primary-tint); } }

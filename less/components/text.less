@@ -1,0 +1,89 @@
+// Links, headings, dividers, lists, articles and comments.
+@link-muted-hover-color: @ol-ink;
+@link-text-hover-color: inherit;
+@link-heading-hover-color: inherit;
+@link-heading-hover-text-decoration: underline;
+.hook-link-text() { text-decoration: none; }
+.hook-link-text-hover() { text-decoration: underline; }
+.hook-link-heading() { text-decoration: none; }
+
+@heading-small-font-size: 28px;    @heading-small-font-size-m: 34px;
+@heading-medium-font-size: 34px;   @heading-medium-font-size-m: 40px;   @heading-medium-font-size-l: 46px;
+@heading-large-font-size: 40px;    @heading-large-font-size-m: 46px;    @heading-large-font-size-l: 60px;
+@heading-xlarge-font-size: 46px;   @heading-xlarge-font-size-m: 60px;   @heading-xlarge-font-size-l: 76px;
+@heading-2xlarge-font-size: 52px;  @heading-2xlarge-font-size-m: 76px;  @heading-2xlarge-font-size-l: 96px;
+@heading-3xlarge-font-size: 60px;  @heading-3xlarge-font-size-m: 96px;  @heading-3xlarge-font-size-l: 120px;
+@heading-small-line-height: 1.15;
+@heading-medium-line-height: 1.15;
+@heading-large-line-height: 1.15;
+@heading-xlarge-line-height: 1.1;
+@heading-2xlarge-line-height: 1.05;
+@heading-3xlarge-line-height: 1.05;
+@heading-divider-padding-bottom: 8px;
+@heading-divider-border-width: 1px;
+@heading-line-border-width: 1px;
+@heading-bullet-border-width: 6px;
+@heading-bullet-height: .8em;
+@heading-bullet-top: 0;
+@heading-bullet-border: var(--ol-paint);
+.hook-heading-bullet() { box-shadow: inset 3px 0 0 var(--ol-paint-deep); border-left: 0; width: 6px; background: var(--ol-paint); }
+
+@divider-margin-vertical: 32px;
+@divider-icon-width: 64px;
+@divider-icon-height: 12px;
+@divider-small-width: 48px;
+.hook-divider-small() { border-top-color: var(--ol-cut-shade); box-shadow: 0 1px 0 var(--ol-cut-light); }
+.hook-divider-vertical() { border-left-color: var(--ol-cut-shade); box-shadow: 1px 0 0 var(--ol-cut-light); }
+.hook-divider-misc() { .uk-divider-icon { background-image: var(--ol-img-key); background-size: 16px 12px; background-repeat: no-repeat; } }
+// Three units of the key pattern, side by side.
+.hook-divider-icon() {
+  background-image: var(--ol-img-key), var(--ol-img-key), var(--ol-img-key) !important;
+  background-size: 16px 12px !important;
+  background-position: calc(50% - 16px) 50%, 50% 50%, calc(50% + 16px) 50% !important;
+}
+
+@list-primary-color: @ol-link;
+@list-divider-margin-top: 10px;
+@list-striped-padding-vertical: 10px;
+@list-striped-padding-horizontal: 12px;
+@list-striped-background: color-mix(in srgb, var(--ol-sunken) 60%, transparent);
+.hook-list-misc() {
+  .uk-list-bullet > ::before { background-image: radial-gradient(circle, @ol-quiet 0 2.5px, transparent 3px); background-size: auto; }
+  .uk-list-striped > * { border-radius: @ol-radius-small; }
+}
+
+@description-list-term-color: @ol-quiet;
+.hook-description-list-term() { font-size: @global-small-font-size; font-weight: 400; }
+.hook-description-list-description() { font-size: 18px; font-weight: 600; margin-left: 0; }
+
+@text-lead-line-height: 1.4;
+@text-primary-color: @ol-link;
+@text-secondary-color: @ol-ink;
+.hook-text-misc() { .uk-text-lead, .uk-text-large { .ol-amount(); } }
+
+@article-title-font-size: 34px;
+@article-title-font-size-m: 40px;
+.hook-article-title() { font-family: @ol-heading-font; font-weight: @ol-heading-weight; }
+
+@comment-title-font-size: 16px;
+@comment-list-padding-left: 24px;
+@comment-list-padding-left-m: 24px;
+@comment-list-margin-top: 24px;
+.hook-comment-title() { font-family: @global-font-family; font-weight: 600; color: @ol-ink; }
+.hook-comment-meta() { margin: 0; }
+.hook-comment-avatar() { border-radius: 50%; }
+.hook-comment-primary() { padding: 16px; background-color: var(--ol-primary-tint); border-radius: @ol-radius; }
+
+@logo-font-family: @ol-heading-font;
+@logo-font-size: 28px;
+// The god's symbol: <svg class="ol-logo" viewBox="0 0 64 64"><use href="hera.svg#logo"/></svg>. It takes the text's size and colour.
+.ol-logo { display: inline-block; flex: none; width: 1em; height: 1em; }
+.hook-logo() { gap: 10px; text-decoration: none; font-weight: @ol-heading-weight; }
+
+@border-rounded-border-radius: @ol-radius;
+@dragover-box-shadow: 0 0 0 2px var(--ol-paint);
+.hook-panel-scrollable() { border-radius: @ol-radius-control; background: var(--ol-field); }
+.hook-dropcap() { font-family: @ol-heading-font; color: @ol-link; }
+
+@background-default-background: var(--ol-page);
+@background-secondary-background: @ol-sheet;

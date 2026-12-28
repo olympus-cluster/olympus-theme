@@ -1,0 +1,95 @@
+@form-background: var(--ol-field);
+@form-focus-background: var(--ol-field);
+@form-disabled-background: transparent;
+@form-danger-color: @ol-ink;
+@form-success-color: @ol-ink;
+@form-line-height: (@form-height - 2);
+@form-small-line-height: (@form-small-height - 2);
+@form-large-line-height: (@form-large-height - 2);
+@form-small-font-size: @global-font-size; // smaller text makes iOS zoom the page
+@form-multi-line-padding-vertical: 8px;
+@form-select-padding-right: 28px;
+@form-radio-size: 22px;
+@form-small-radio-size: 18px;
+@form-large-radio-size: 26px;
+@form-radio-margin-top: -3px;
+@form-radio-background: var(--ol-field);
+@form-radio-focus-background: var(--ol-field);
+@form-radio-checked-background: var(--ol-primary);
+@form-radio-checked-focus-background: var(--ol-primary);
+@form-radio-disabled-background: var(--ol-sunken);
+@form-legend-font-size: @global-large-font-size;
+@form-legend-line-height: (28 / 21);
+@form-stacked-margin-bottom: 4px;
+@form-horizontal-label-width: 180px;
+@form-horizontal-controls-margin-left: 200px;
+
+.hook-form() { border-radius: @ol-radius-control; border: 1px solid var(--ol-control-line); .ol-recess(); .ol-amount(); transition: border-color .12s ease-out; }
+.hook-form-focus() { outline: 3px solid var(--ol-focus); outline-offset: 2px; }
+.hook-form-disabled() { border-color: var(--ol-line); box-shadow: none; cursor: not-allowed; -webkit-text-fill-color: currentcolor; opacity: 1; }
+.hook-form-danger() { border-color: var(--ol-danger); box-shadow: inset 0 0 0 1px var(--ol-danger); }
+.hook-form-success() { border-color: var(--ol-success); }
+.hook-form-blank() { border-color: transparent; border-bottom-color: var(--ol-line); box-shadow: none; }
+.hook-form-radio() { border: 1px solid var(--ol-control-line); .ol-recess(); }
+.hook-form-radio-focus() { outline: 3px solid var(--ol-focus); outline-offset: 2px; }
+.hook-form-radio-checked() { border-color: var(--ol-paint); box-shadow: inset 0 2px 0 var(--ol-paint-deep); }
+.hook-form-radio-disabled() { border-color: var(--ol-line); box-shadow: none; cursor: not-allowed; }
+.hook-form-legend() { font-family: @ol-heading-font; font-weight: @ol-heading-weight; }
+.hook-form-label() { font-size: 15px; line-height: 20px; font-weight: 500; color: @ol-ink; }
+.hook-form-stacked-label() { display: block; }
+.hook-form-misc() {
+  .uk-input:hover:not(:disabled):not(.uk-form-danger):not(.uk-form-success):not([aria-invalid='true']):not([readonly]):not(.uk-form-blank),
+  .uk-select:hover:not(:disabled):not(.uk-form-danger):not(.uk-form-success):not([aria-invalid='true']):not([readonly]):not(.uk-form-blank),
+  .uk-textarea:hover:not(:disabled):not(.uk-form-danger):not(.uk-form-success):not([aria-invalid='true']):not([readonly]):not(.uk-form-blank),
+  .uk-radio:hover:not(:disabled), .uk-checkbox:hover:not(:disabled) { border-color: @ol-ink; }
+  .uk-input[aria-invalid='true'], .uk-select[aria-invalid='true'], .uk-textarea[aria-invalid='true'] { .hook-form-danger(); }
+  .uk-input[readonly], .uk-textarea[readonly] { background: transparent; border-color: var(--ol-line); box-shadow: none; }
+  .uk-form-blank:hover:not(:disabled) { border-bottom-color: @ol-ink; }
+  .uk-input::placeholder, .uk-textarea::placeholder { opacity: 1; }
+
+  // Control images follow the mode and the surface; UIkit's own cannot.
+  .uk-select:not([multiple]):not([size]) { background-image: var(--ol-img-select); background-size: 16px; background-position: calc(100% - 8px) 50%; }
+  .uk-select:not([multiple]):not([size]):disabled { background-image: var(--ol-img-select-off); }
+  .uk-input[list]:hover, .uk-input[list]:focus { background-image: var(--ol-img-select); background-size: 16px; background-position: calc(100% - 8px) 50%; }
+  .uk-checkbox { border-radius: @ol-radius-small; }
+  .uk-radio, .uk-checkbox { background-size: 16px; background-position: 50% 50%; background-repeat: no-repeat; }
+  .uk-radio:checked { background-image: var(--ol-img-radio); }
+  .uk-checkbox:checked { background-image: var(--ol-img-check); }
+  .uk-checkbox:indeterminate { background-image: var(--ol-img-indeterminate); }
+  .uk-radio:disabled:checked { background-image: var(--ol-img-radio-off); }
+  .uk-checkbox:disabled:checked { background-image: var(--ol-img-check-off); }
+  .uk-checkbox:disabled:indeterminate { background-image: var(--ol-img-indeterminate-off); }
+
+  // A checkbox or radio with its words: the whole row can be pressed.
+  label:has(> .uk-checkbox), label:has(> .uk-radio) { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+  label > .uk-checkbox, label > .uk-radio { margin-top: 0; flex: none; }
+
+  @media @ol-touch {
+    .uk-input:not(.uk-form-large), .uk-select:not([multiple]):not([size]):not(.uk-form-large) { height: @ol-touch-size; line-height: (@ol-touch-size - 2); }
+    label:has(> .uk-checkbox), label:has(> .uk-radio) { min-height: @ol-touch-size; }
+  }
+}
+
+// Range
+@form-range-thumb-height: 22px;
+@form-range-thumb-width: 22px;
+@form-range-thumb-border-radius: 50%;
+@form-range-thumb-background: var(--ol-paint);
+@form-range-track-height: 6px;
+@form-range-track-background: var(--ol-sunken);
+@form-range-track-focus-background: var(--ol-sunken);
+.hook-form-range-thumb() { border: 1px solid @ol-sheet; }
+.hook-form-range-track() { border-radius: 3px; .ol-recess(); }
+.hook-form-range-misc() {
+  .uk-range:hover:not(:disabled)::-webkit-slider-thumb { background: @ol-ink; }
+  .uk-range:hover:not(:disabled)::-moz-range-thumb { background: @ol-ink; }
+  // UIkit centres the thumb on a zero-height track.
+  .uk-range::-webkit-slider-thumb { margin-top: ((@form-range-track-height - @form-range-thumb-height) / 2); }
+  .uk-range:disabled { cursor: not-allowed; }
+  .uk-range:disabled::-webkit-slider-thumb { background: var(--ol-sunken); border-color: var(--ol-control-line); }
+  .uk-range:disabled::-moz-range-thumb { background: var(--ol-sunken); border-color: var(--ol-control-line); }
+  .uk-range:focus-visible { outline: 0; }
+  .uk-range:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--ol-focus); outline-offset: 2px; }
+  .uk-range:focus-visible::-moz-range-thumb { outline: 3px solid var(--ol-focus); outline-offset: 2px; }
+  @media @ol-touch { .uk-range { min-height: @ol-touch-size; } }
+}

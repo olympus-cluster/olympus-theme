@@ -1,0 +1,41 @@
+// Things that open: accordion, drop, dropdown, dropbar, offcanvas. They fade; nothing slides or bounces.
+@accordion-default-item-margin-top: 0;
+@accordion-default-title-font-size: 16px;
+@accordion-default-title-line-height: 24px;
+@accordion-default-title-hover-color: @ol-ink;
+@accordion-default-content-margin-top: 4px;
+.hook-accordion-default-item() { border-top: 1px solid var(--ol-line); }
+.hook-accordion-default-title() { min-height: @ol-touch-size; box-sizing: border-box; padding: 10px 12px; font-weight: 600; text-decoration: none; border-radius: @ol-radius-small; &:focus-visible { outline-offset: -3px; } }
+.hook-accordion-default-title-hover() { background: var(--ol-sunken); }
+.hook-accordion-default-content() { padding: 0 12px 16px; }
+
+@drop-margin: 8px;
+@dropdown-padding: 8px;
+@dropdown-background: @ol-sheet;
+@dropdown-nav-item-hover-color: @ol-ink;
+.ol-menu-item() { min-height: 40px; box-sizing: border-box; padding: 8px 16px; border-radius: @ol-radius-small; text-decoration: none; &:focus-visible { outline-offset: -3px; } }
+.hook-dropdown() { border: 1px solid var(--ol-control-line); border-radius: @ol-radius; box-shadow: var(--ol-float); }
+.hook-dropdown-dropbar() { border: 0; border-radius: 0; box-shadow: none; }
+.hook-dropdown-nav-item() { .ol-menu-item(); }
+.hook-dropdown-nav-item-hover() { background: var(--ol-sunken); }
+.hook-dropdown-nav-header() { padding: 8px 16px; font-weight: 600; }
+.hook-dropdown-misc() {
+  .uk-dropdown-nav > li.uk-active > a { color: @ol-ink; font-weight: 600; .ol-cut-left(); }
+  @media @ol-touch { .uk-dropdown-nav > li > a, .uk-navbar-dropdown-nav > li > a { min-height: @ol-touch-size; } }
+}
+
+@dropbar-padding-top: 20px;
+@dropbar-background: @ol-sheet;
+.hook-dropbar-top() { border-bottom: 1px solid var(--ol-control-line); box-shadow: var(--ol-float); }
+
+@offcanvas-bar-width: 280px;
+@offcanvas-bar-width-s: 280px;
+@offcanvas-bar-padding-horizontal: 16px;
+@offcanvas-bar-padding-horizontal-s: 16px;
+@offcanvas-bar-background: @ol-sheet;
+@offcanvas-close-padding: 12px;
+@offcanvas-close-position: 4px;
+@offcanvas-close-position-s: 4px;
+@offcanvas-overlay-background: var(--ol-overlay);
+.hook-offcanvas-bar() { color: @ol-ink; border-right: 1px solid var(--ol-control-line); }
+.hook-offcanvas-misc() { .uk-offcanvas-flip .uk-offcanvas-bar { border-right: 0; border-left: 1px solid var(--ol-control-line); } }

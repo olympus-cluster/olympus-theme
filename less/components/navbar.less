@@ -1,0 +1,48 @@
+@navbar-background: var(--ol-page); // inside the painted scope: the app's primary
+@navbar-nav-item-height: 56px;
+@navbar-nav-item-padding-horizontal: 14px;
+@navbar-nav-item-hover-color: @ol-ink;
+@ol-key-height: 12px;
+@navbar-item-padding-horizontal: 14px;
+@navbar-dropdown-width: 240px;
+@navbar-dropdown-padding: 8px;
+@navbar-dropdown-background: @ol-sheet;
+@navbar-dropdown-nav-item-hover-color: @ol-ink;
+
+.hook-navbar-nav-item() { font-weight: 500; text-decoration: none; transition: color .12s ease-out, background-color .12s ease-out; &:focus-visible { outline-offset: -3px; } }
+.hook-navbar-nav-item-hover() { background-color: var(--ol-sunken); }
+.hook-navbar-toggle-hover() { background-color: var(--ol-sunken); }
+.hook-navbar-dropdown-dropbar() { border: 0; border-radius: 0; box-shadow: none; }
+.hook-navbar-nav-item-active() { .ol-cut-bottom(); }
+.hook-navbar-toggle() { gap: 8px; font-weight: 500; text-decoration: none; &:focus-visible { outline-offset: -3px; } }
+.hook-navbar-dropdown() { border-radius: @ol-radius; border: 1px solid var(--ol-control-line); box-shadow: var(--ol-float); }
+.hook-navbar-dropdown-nav-item() { border-radius: @ol-radius-small; min-height: 40px; box-sizing: border-box; padding: 8px 16px; text-decoration: none; &:focus-visible { outline-offset: -3px; } }
+.hook-navbar-dropdown-nav-item-hover() { background-color: var(--ol-sunken); }
+.hook-navbar-dropdown-nav-item-active() { font-weight: 600; .ol-cut-left(); }
+.hook-navbar-misc() {
+  // The key pattern hangs below the bar. A see-through border keeps room for it, so content never runs under it.
+  .uk-navbar-container:not(.uk-navbar-transparent):not(.uk-position-fixed) {
+    position: relative;
+    border-bottom: @ol-key-height solid transparent;
+    background-clip: padding-box;
+    &::after {
+      content: ''; position: absolute; left: 0; right: 0; top: 100%; height: @ol-key-height; pointer-events: none;
+      background: var(--ol-page);
+      -webkit-mask: @ol-key 0 0 / 16px 12px repeat-x; mask: @ol-key 0 0 / 16px 12px repeat-x;
+    }
+  }
+  .uk-navbar-item.uk-logo { font-family: @ol-heading-font; font-weight: @ol-heading-weight; font-size: 28px; color: @ol-ink; text-decoration: none; }
+  .uk-navbar-nav > li > a[aria-expanded='true'] { background-color: var(--ol-sunken); }
+  @media (max-width: @breakpoint-small-max) {
+    .uk-navbar-nav > li > a, .uk-navbar-item, .uk-navbar-toggle { min-height: 52px; }
+  }
+
+  // App-style bar at the bottom of a phone: the rule and the cut move to the top edge.
+  .uk-navbar-container.uk-position-bottom.uk-position-fixed {
+    padding-bottom: env(safe-area-inset-bottom);
+    .uk-navbar-nav { flex: 1; }
+    .uk-navbar-nav > li { flex: 1 1 0; min-width: 0; }
+    .uk-navbar-nav > li > a { min-height: 56px; padding: 0 2px; font-size: 13px; }
+    .uk-navbar-nav > li.uk-active > a { .ol-cut-top(); }
+  }
+}

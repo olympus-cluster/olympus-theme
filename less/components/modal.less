@@ -1,0 +1,41 @@
+@modal-background: var(--ol-overlay);
+@modal-dialog-width: 560px;
+@modal-dialog-background: @ol-sheet;
+@modal-padding-horizontal: 12px;
+@modal-padding-vertical: 12px;
+@modal-header-background: @ol-sheet;
+@modal-footer-background: @ol-sheet;
+@modal-header-padding-vertical: 16px;
+@modal-header-padding-horizontal-s: 24px;
+@modal-header-padding-vertical-s: 16px;
+@modal-footer-padding-vertical: 12px;
+@modal-footer-padding-horizontal-s: 24px;
+@modal-footer-padding-vertical-s: 12px;
+@modal-body-padding-horizontal-s: 24px;
+@modal-body-padding-vertical-s: 24px;
+@modal-title-font-size: 24px;
+@modal-title-line-height: 1.25;
+@modal-close-position: 9px; // level with the title
+@modal-close-padding: 15px; // a 44px target
+@modal-close-outside-color: #fff;
+@modal-close-outside-hover-color: #fff;
+
+.hook-modal() { transition: opacity .16s ease-out; }
+.hook-modal-dialog() { border-radius: @ol-radius; box-shadow: var(--ol-float); border: 1px solid var(--ol-control-line); transform: none; transition: opacity .16s ease-out; }
+.hook-modal-full() { .uk-modal-dialog { background: var(--ol-page); border: 0; border-radius: 0; } }
+.hook-modal-title() { color: @ol-ink; font-family: @ol-heading-font; font-weight: @ol-heading-weight; }
+.hook-modal-close-default-hover() { border-radius: @ol-radius-control; background-color: var(--ol-sunken); }
+// Their own backgrounds must not cover the dialog's rounded corners.
+.hook-modal-header() { border-radius: (@ol-radius - 1) (@ol-radius - 1) 0 0; }
+.hook-modal-footer() {
+  border-radius: 0 0 (@ol-radius - 1) (@ol-radius - 1);
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--ol-line);
+  .uk-button-danger:first-child:not(:only-child) { margin-right: auto; }
+  @media (max-width: @breakpoint-xsmall-max) {
+    flex-direction: column-reverse;
+    .uk-button.uk-button { width: 100%; margin: 0; }
+  }
+}
+.hook-modal-misc() {
+  .uk-modal-dialog > .uk-modal-close-default ~ .uk-modal-header { padding-right: 56px; }
+}

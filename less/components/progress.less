@@ -1,0 +1,15 @@
+// A trough cut into the stone; the filled part is a painted cut.
+@progress-height: 12px;
+@progress-background: var(--ol-sunken);
+@progress-bar-background: var(--ol-paint);
+
+.ol-progress-fill() { background: linear-gradient(var(--ol-paint-deep) 0 50%, var(--ol-paint) 50%); }
+.hook-progress() { border-radius: 6px; box-shadow: 0 -1px 0 var(--ol-cut-shade), 0 1px 0 var(--ol-cut-light); }
+.hook-progress-misc() {
+  .uk-progress::-webkit-progress-value { border-radius: 6px 0 0 6px; .ol-progress-fill(); transition: width .3s ease-out; }
+  .uk-progress::-moz-progress-bar { border-radius: 6px 0 0 6px; .ol-progress-fill(); }
+  // Over its limit. The words beside it must say so too.
+  .uk-progress.uk-form-danger { border: 0; }
+  .uk-progress.uk-form-danger::-webkit-progress-value { background: var(--ol-danger); }
+  .uk-progress.uk-form-danger::-moz-progress-bar { background: var(--ol-danger); }
+}
